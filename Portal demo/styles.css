@@ -1,0 +1,51 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f6f4f1;
+  margin: 0;
+}
+
+header {
+  background-color: #c8102e;
+  color: white;
+  padding: 20px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.modulo {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  cursor: pointer;
+}
+
+.modulo:hover {
+  background: #f0f0f0;
+}
+
+.estado.disponible {
+  color: green;
+  font-weight: bold;
+}
+
+.estado.bloqueado {
+  color: gray;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}

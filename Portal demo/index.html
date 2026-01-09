@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Portal de Inducción</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1 id="tituloCurso"></h1>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <p id="descripcionCurso"></p>
+  </div>
+
+  <div id="listaModulos" class="card"></div>
+
+  <div id="contenidoModulo" class="card hidden"></div>
+
+</div>
+
+<script src="contenido.js"></script>
+<script>
+const titulo = document.getElementById("tituloCurso");
+const desc = document.getElementById("descripcionCurso");
+const lista = document.getElementById("listaModulos");
+const contenido = document.getElementById("contenidoModulo");
+
+titulo.innerText = curso.titulo;
+desc.innerText = curso.descripcion;
+
+curso.modulos.forEach((m) => {
+  const div = document.createElement("div");
+  div.className = "modulo";
+  div.innerHTML = `
+    <span>${m.titulo}</span>
+    <span class="estado ${m.estado}">${m.estado}</span>
+  `;
+
+  if (m.estado !== "bloqueado") {
+    div.onclick = () => {
+      contenido.innerHTML = `
+        <h2>${m.titulo}</h2>
+        ${m.contenido}
+      `;
+      contenido.classList.remove("hidden");
+    };
+  }
+
+  lista.appendChild(div);
+});
+</script>
+
+</body>
+</html>
